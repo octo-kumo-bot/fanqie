@@ -1,0 +1,13 @@
+{
+  "name": "fanqie-pua-font-map-tools",
+  "private": true,
+  "type": "module",
+  "description": "Standalone tooling that derives the Fanqie reader PUA-font decoding map from shape matching against Source Han Sans SC.",
+  "scripts": {
+    "build:map": "bun run build-pua-map.ts",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "fontkit": "^2.0.4"
+  }
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f5efe4" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="description" content="Fanqie Library — a local shelf of Fanqie novels" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>番茄书库 · Fanqie Library</title>
+    <script>
+      // Apply theme before first paint to avoid a flash.
+      try {
+        var th = JSON.parse(localStorage.getItem("fq.theme") || '"system"');
+        var dark = th === "dark" || (th === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        var pal = JSON.parse(localStorage.getItem("fq.darkPalette") || '"ink"');
+        if (dark && /^(midnight|pine|dusk|graphite)$/.test(pal)) document.documentElement.dataset.palette = pal;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>Fanqie Library needs JavaScript.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

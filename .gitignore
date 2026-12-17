@@ -1,0 +1,16 @@
+node_modules/
+tools/node_modules/
+tools/.cache/
+web/node_modules/
+web/dist/
+*.log
+.DS_Store
+
+# local data / secrets (never commit)
+*.db
+*.db-shm
+*.db-wal
+*.db.bak*
+app-session.json
+.env
+.env.*
